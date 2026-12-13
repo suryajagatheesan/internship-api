@@ -41,6 +41,18 @@ router.get("/", (req, res) => {
   });
 });
 
+// GET all applications
+router.get("/applications", (req, res) => {
+  const applications = db.prepare(`
+    SELECT * FROM applications ORDER BY id DESC
+  `).all();
+
+  res.json({
+    total: applications.length,
+    data: applications
+  });
+});
+
 // GET internship by ID
 router.get("/:id", (req, res) => {
   const id = Number(req.params.id);
@@ -75,8 +87,7 @@ router.post("/", (req, res) => {
   const { name, company, role, status } = req.body;
 
   const result = db.prepare(`
-    INSERT INTO internships
-    (name, company, role, status)
+    INSERT INTO internships (name, company, role, status)
     VALUES (?, ?, ?, ?)
   `).run(
     name.trim(),
@@ -92,6 +103,62 @@ router.post("/", (req, res) => {
   res.status(201).json({
     message: "Internship created successfully",
     data: record
+  });
+});
+
+// POST submit application
+router.post("/applications", (req, res) => {
+  const { fullName, email, phone, internshipId, message } = req.body;
+
+  if (
+    !fullName?.trim() ||
+    !email?.trim() ||
+    !phone?.trim() ||
+    !internshipId ||
+    !message?.trim()
+  ) {
+    return res.status(400).json({
+      error: "All application fields are required"
+    });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      error: "Invalid email address"
+    });
+  }
+
+  if (!/^\d{10}$/.test(phone)) {
+    return res.status(400).json({
+      error: "Phone number must contain 10 digits"
+    });
+  }
+
+  const internship = db.prepare(
+    "SELECT id FROM internships WHERE id = ?"
+  ).get(Number(internshipId));
+
+  if (!internship) {
+    return res.status(404).json({
+      error: "Internship not found"
+    });
+  }
+
+  const result = db.prepare(`
+    INSERT INTO applications
+    (full_name, email, phone, internship_id, message)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(
+    fullName.trim(),
+    email.trim(),
+    phone.trim(),
+    Number(internshipId),
+    message.trim()
+  );
+
+  res.status(201).json({
+    message: "Application submitted successfully",
+    applicationId: result.lastInsertRowid
   });
 });
 

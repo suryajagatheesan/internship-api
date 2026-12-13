@@ -1,88 +1,128 @@
-# Internship Management REST API
+\# Internship Management REST API
 
-A RESTful API for managing internship records using **Node.js, Express.js, and SQLite**.
 
-## Features
 
-- Create a new internship record
-- Get all internship records
-- Get an internship by ID
-- Update an internship record
-- Delete an internship record
-- Pagination support
-- Input validation
-- Persistent data storage using SQLite
+\## Project Description
 
-## Technologies Used
+The Internship Management REST API is a backend application developed using Node.js, Express.js, and SQLite. It helps manage internship records and student applications.
 
-- Node.js
-- Express.js
-- SQLite
-- better-sqlite3
-- Postman
 
-## Installation
 
-1. Clone the repository:
+\## Technologies Used
+
+\- Node.js
+
+\- Express.js
+
+\- SQLite
+
+\- JavaScript
+
+\- REST API
+
+
+
+\## Features
+
+\- Create internship records
+
+\- View all internships
+
+\- View internship by ID
+
+\- Update internship details
+
+\- Delete internship records
+
+\- Submit internship applications
+
+\- View all applications
+
+\- API health check
+
+\- Database readiness check
+
+\- Pagination support
+
+\- Request logging and request ID
+
+
+
+\## API Endpoints
+
+
+
+| Method | Endpoint | Description |
+
+|---|---|---|
+
+| GET | /api/internships | View all internships |
+
+| GET | /api/internships/:id | View internship by ID |
+
+| POST | /api/internships | Create internship |
+
+| PUT | /api/internships/:id | Update internship |
+
+| DELETE | /api/internships/:id | Delete internship |
+
+| POST | /api/internships/applications | Submit application |
+
+| GET | /api/internships/applications | View applications |
+
+| GET | /api/health | Health check |
+
+| GET | /api/ready | Readiness check |
+
+
+
+\## Installation
+
+
+
+1\. Clone or download the project.
+
+2\. Install dependencies:
+
+
 
 ```bash
-git clone https://github.com/suryajagatheesan/internship-api.git
-```
 
-2. Navigate to the project folder:
-
-```bash
-cd internship-api
-```
-
-3. Install dependencies:
-
-```bash
 npm install
+
 ```
 
-4. Start the server:
+
+
+3\. Start the server:
+
+
 
 ```bash
-npm start
+
+node server.js
+
 ```
 
-Server runs at:
+
+
+4\. Server runs at:
+
+
 
 `http://localhost:3000`
 
-## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/internships` | Get all internships |
-| GET | `/api/internships/:id` | Get internship by ID |
-| POST | `/api/internships` | Create internship |
-| PUT | `/api/internships/:id` | Update internship |
-| DELETE | `/api/internships/:id` | Delete internship |
 
-## Internship Status
+\## Testing
 
-- Applied
-- Interview
-- Accepted
-- Rejected
+The API endpoints were tested successfully using PowerShell requests.
 
-## Sample JSON
 
-```json
-{
-  "name": "Arun",
-  "company": "Google",
-  "role": "Software Developer",
-  "status": "Applied"
-}
-```
 
-## Pagination Example
+\## Conclusion
 
-`GET /api/internships?page=1&limit=10`
+This project demonstrates REST API development, database integration, CRUD operations, input validation, and application management.
 
-## Author
 
-**Surya Jagatheesan**
+

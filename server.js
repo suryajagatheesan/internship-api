@@ -1,32 +1,44 @@
-
 const express = require("express");
 const internshipRoutes = require("./routes");
+const db = require("./database");
+
+const { requestId } = require("./src/request-id");
+const { createLogger, requestLogger } = require("./src/logger");
+const { healthRouter } = require("./src/health");
 
 const app = express();
 
-// Middleware
-app.use(express.json());
+const logger = createLogger({
+  level: process.env.LOG_LEVEL || "info"
+});
 
-// Home route
+app.disable("x-powered-by");
+app.use(requestId());
+app.use(express.json());
+app.use("/api", healthRouter(db));
+app.use(requestLogger(logger));
+
 app.get("/", (req, res) => {
   res.json({
     message: "Internship Management API is running!"
   });
 });
 
-// Internship API routes
 app.use("/api/internships", internshipRoutes);
 
-// Invalid routes
 app.use((req, res) => {
   res.status(404).json({
-    error: "Route not found"
+    error: "Route not found",
+    request_id: req.id
   });
 });
 
-// Start server
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    logger.info("server_started", { port: PORT });
+  });
+}
+
+module.exports = app;

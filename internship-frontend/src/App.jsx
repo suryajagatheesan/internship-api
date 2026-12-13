@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://internship-api-bv5j.onrender.com";
 
 function App() {
   const [internships, setInternships] = useState([]);
@@ -235,3 +235,4 @@ function App() {
 }
 
 export default App;
+

@@ -1,4 +1,5 @@
 const express = require("express");
+const cors = require("cors");
 const internshipRoutes = require("./routes");
 const db = require("./database");
 
@@ -13,8 +14,11 @@ const logger = createLogger({
 });
 
 app.disable("x-powered-by");
+
 app.use(requestId());
+app.use(cors());
 app.use(express.json());
+
 app.use("/api", healthRouter(db));
 app.use(requestLogger(logger));
 

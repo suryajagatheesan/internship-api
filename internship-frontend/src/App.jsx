@@ -25,7 +25,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/internships`);
+      const response = await fetch(`${API_URL}/api/internships`);
 
       if (!response.ok) {
         throw new Error("Failed to load internships");
@@ -235,4 +235,5 @@ function App() {
 }
 
 export default App;
+
 
